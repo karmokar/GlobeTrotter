@@ -8,9 +8,6 @@ export interface User {
 }
 
 export interface AuthResponse {
-  success: boolean
-  data: {
-    token: string
-    user: User
-  }
+  token: string
+  user: User
 }

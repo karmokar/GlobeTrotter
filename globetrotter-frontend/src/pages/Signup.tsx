@@ -32,7 +32,7 @@ export default function Signup() {
         country,
         password,
       });
-      login(res.data.data.token);
+      login(res.data.token);
       navigate("/dashboard");
     } catch (err) {
       setError("Signup failed. Try a different email.");

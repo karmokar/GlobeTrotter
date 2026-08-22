@@ -74,8 +74,8 @@ export default function CreateTrip() {
         end_date: endDate,
         description,
       });
-      const tripId = res.data.data.id;
-      navigate(`/trips/${tripId}/itinerary`);
+      const tripId = res.data.id;
+      navigate("/search");
     } catch (err) {
       setError("Failed to create trip. Try again.");
     } finally {

@@ -16,6 +16,8 @@ import {
 interface Trip {
   id: number;
   name: string;
+  start_date: string;
+  end_date: string;
 }
 
 export default function Profile() {
@@ -27,10 +29,16 @@ export default function Profile() {
   useEffect(() => {
     const fetchProfile = async () => {
       try {
-        const res = await api.get("/profile");
-        setUser(res.data?.data?.user ?? {});
-        setPreplanned(res.data?.data?.preplanned_trips ?? []);
-        setPrevious(res.data?.data?.previous_trips ?? []);
+        const [meRes, tripsRes] = await Promise.all([
+          api.get("/auth/me"),
+          api.get("/trips"),
+        ]);
+        setUser(meRes.data ?? {});
+
+        const trips: Trip[] = tripsRes.data ?? [];
+        const today = new Date();
+        setPreplanned(trips.filter((t) => new Date(t.end_date) >= today));
+        setPrevious(trips.filter((t) => new Date(t.end_date) < today));
       } catch (err) {
         console.error("Failed to load profile", err);
       }
@@ -39,14 +47,9 @@ export default function Profile() {
   }, []);
 
   const handleSave = async () => {
+    // No PUT /profile route exists yet on the backend — this is a no-op for now.
     setSaving(true);
-    try {
-      await api.put("/profile", user);
-    } catch (err) {
-      console.error("Failed to update profile", err);
-    } finally {
-      setSaving(false);
-    }
+    setTimeout(() => setSaving(false), 400);
   };
 
   const initials = (user.name || "?")

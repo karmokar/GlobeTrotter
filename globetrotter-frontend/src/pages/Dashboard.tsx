@@ -12,7 +12,6 @@ interface Trip {
   name: string;
   start_date: string;
   end_date: string;
-  status: "ongoing" | "upcoming" | "completed";
 }
 
 export default function Dashboard() {
@@ -26,7 +25,7 @@ export default function Dashboard() {
     const fetchTrips = async () => {
       try {
         const res = await api.get("/trips");
-        setTrips(res.data?.data ?? []);
+        setTrips(res.data ?? []);
       } catch (err) {
         console.error("Failed to load trips", err);
         setTrips([]);
@@ -42,14 +41,23 @@ export default function Dashboard() {
     navigate("/login");
   };
 
+  const getStatus = (trip: Trip): "ongoing" | "upcoming" | "completed" => {
+    const today = new Date();
+    const start = new Date(trip.start_date);
+    const end = new Date(trip.end_date);
+    if (today < start) return "upcoming";
+    if (today > end) return "completed";
+    return "ongoing";
+  };
+
   const filtered = trips.filter((t) =>
     t.name.toLowerCase().includes(search.toLowerCase()),
   );
 
-  const buckets: Record<Trip["status"], Trip[]> = {
-    ongoing: filtered.filter((t) => t.status === "ongoing"),
-    upcoming: filtered.filter((t) => t.status === "upcoming"),
-    completed: filtered.filter((t) => t.status === "completed"),
+  const buckets: Record<"ongoing" | "upcoming" | "completed", Trip[]> = {
+    ongoing: filtered.filter((t) => getStatus(t) === "ongoing"),
+    upcoming: filtered.filter((t) => getStatus(t) === "upcoming"),
+    completed: filtered.filter((t) => getStatus(t) === "completed"),
   };
 
   const renderBucket = (title: string, list: Trip[]) => (
@@ -89,7 +97,6 @@ export default function Dashboard() {
   return (
     <div className="min-h-screen bg-muted/40">
       {/* Top nav */}
-      {/* Top nav */}
       <div className="bg-background border-b border-border">
         <div className="max-w-5xl mx-auto flex items-center justify-between px-6 py-4">
           <div className="flex items-center gap-2 font-semibold text-lg">
@@ -97,13 +104,6 @@ export default function Dashboard() {
             GlobeTrotter
           </div>
           <div className="flex gap-2">
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() => navigate("/search")}
-            >
-              <Search className="h-4 w-4 mr-1.5" /> Search
-            </Button>
             <Button
               variant="ghost"
               size="sm"
@@ -118,7 +118,6 @@ export default function Dashboard() {
         </div>
       </div>
 
-      {/* Banner */}
       {/* Banner */}
       <div className="relative bg-gradient-to-br from-slate-900 via-indigo-900 to-sky-700 overflow-hidden">
         <svg

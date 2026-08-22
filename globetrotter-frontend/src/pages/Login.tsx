@@ -24,7 +24,9 @@ export default function Login() {
         email,
         password,
       });
-      login(res.data.data.token);
+      console.log("BACKEND SENT THIS:", res.data);
+      localStorage.setItem("token", res.data.token);
+      login(res.data.token);
       navigate("/dashboard");
     } catch (err) {
       setError("Invalid email or password");

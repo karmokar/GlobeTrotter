@@ -1,4 +1,5 @@
 import { Routes, Route, Navigate } from "react-router-dom"
+import { useAuth } from "@/context/AuthContext"
 import Login from "@/pages/Login"
 import Signup from "@/pages/Signup"
 import CreateTrip from "@/pages/createTrip"
@@ -8,11 +9,10 @@ import ItineraryView from "@/pages/ItineraryView"
 import ActivitySearch from "@/pages/ActivitySearch"
 import Profile from "@/pages/Profile"
 
-// TEMP: ProtectedRoute disabled for UI testing — re-enable before final submission
-// function ProtectedRoute({ children }: { children: React.ReactNode }) {
-//   const { token } = useAuth()
-//   return token ? <>{children}</> : <Navigate to="/login" replace />
-// }
+function ProtectedRoute({ children }: { children: React.ReactNode }) {
+  const { token } = useAuth()
+  return token ? <>{children}</> : <Navigate to="/login" replace />
+}
 
 function App() {
   return (
@@ -21,12 +21,54 @@ function App() {
       <Route path="/signup" element={<Signup />} />
       <Route path="/" element={<Navigate to="/login" replace />} />
 
-      <Route path="/dashboard" element={<Dashboard />} />
-      <Route path="/create-trip" element={<CreateTrip />} />
-      <Route path="/trips/:tripId/itinerary" element={<ItineraryBuilder />} />
-      <Route path="/trips/:tripId/itinerary-view" element={<ItineraryView />} />
-      <Route path="/search" element={<ActivitySearch />} />
-      <Route path="/profile" element={<Profile />} />
+      <Route
+        path="/dashboard"
+        element={
+          <ProtectedRoute>
+            <Dashboard />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/create-trip"
+        element={
+          <ProtectedRoute>
+            <CreateTrip />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/trips/:tripId/itinerary"
+        element={
+          <ProtectedRoute>
+            <ItineraryBuilder />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/trips/:tripId/itinerary-view"
+        element={
+          <ProtectedRoute>
+            <ItineraryView />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/search"
+        element={
+          <ProtectedRoute>
+            <ActivitySearch />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/profile"
+        element={
+          <ProtectedRoute>
+            <Profile />
+          </ProtectedRoute>
+        }
+      />
     </Routes>
   )
 }
