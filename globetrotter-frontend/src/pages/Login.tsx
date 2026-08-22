@@ -91,7 +91,9 @@ export default function Login() {
         {/* Right — login form */}
         <div className="bg-background p-8 sm:p-10 flex flex-col justify-center">
           <div className="mb-8 text-center md:text-left">
-            <h1 className="text-2xl font-bold">Welcome back</h1>
+           <h1 className="text-2xl font-bold bg-gradient-to-r from-indigo-900 to-sky-700 bg-clip-text text-transparent">
+  Welcome back
+</h1>
             <p className="text-sm text-muted-foreground mt-1">
               Log in to continue planning your next trip
             </p>
@@ -121,7 +123,11 @@ export default function Login() {
 
             {error && <p className="text-sm text-red-500">{error}</p>}
 
-            <Button type="submit" disabled={loading} className="w-full">
+            <Button
+              type="submit"
+              disabled={loading}
+              className="w-full bg-gradient-to-r from-indigo-900 to-sky-700 hover:from-indigo-800 hover:to-sky-600 text-white"
+            >
               {loading ? "Logging in..." : "Login"}
             </Button>
 
