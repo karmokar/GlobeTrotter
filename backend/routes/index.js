@@ -37,7 +37,9 @@ router.delete('/stop-activities/:id', requireAuth, stopActivities.removeActivity
 
 // Cities & Activities
 router.get('/cities', requireAuth, cities.searchCities);
+router.get('/cities/search', requireAuth, cities.searchCities); // <-- Added this!
 router.get('/activities', requireAuth, activities.getActivitiesByCity);
+router.get('/activities/city', requireAuth, activities.getActivitiesByCity); // <-- Added fallback just in case!
 
 // Budget
 router.get('/trips/:tripId/budget', requireAuth, budget.getBudget);

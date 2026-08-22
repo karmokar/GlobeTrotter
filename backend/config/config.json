@@ -1,21 +1,21 @@
 {
   "development": {
     "username": "root",
-    "password": "Arts9876",
+    "password": "Pranay123",
     "database": "globetrotter",
     "host": "127.0.0.1",
     "dialect": "mysql"
   },
   "test": {
     "username": "root",
-    "password": "Arts9876",
+    "password": "Pranay123",
     "database": "globetrotter",
     "host": "127.0.0.1",
     "dialect": "mysql"
   },
   "production": {
     "username": "root",
-    "password": "Arts9876",
+    "password": "Pranay123",
     "database": "globetrotter",
     "host": "127.0.0.1",
     "dialect": "mysql"

@@ -5,7 +5,7 @@ exports.createTrip = async (req, res) => {
   try {
     const { name, description, start_date, end_date } = req.body;
     const trip = await Trip.create({
-      user_id: req.session.userId,
+      user_id: req.userId, // <-- Changed here
       name, description, start_date, end_date
     });
     res.status(201).json(trip);
@@ -16,7 +16,7 @@ exports.createTrip = async (req, res) => {
 
 exports.getMyTrips = async (req, res) => {
   const trips = await Trip.findAll({
-    where: { user_id: req.session.userId },
+    where: { user_id: req.userId }, // <-- Changed here
     include: [{ model: TripStop, attributes: ['id'] }],
     order: [['created_at', 'DESC']]
   });
@@ -25,7 +25,7 @@ exports.getMyTrips = async (req, res) => {
 
 exports.getTripById = async (req, res) => {
   const trip = await Trip.findOne({
-    where: { id: req.params.id, user_id: req.session.userId },
+    where: { id: req.params.id, user_id: req.userId }, 
     include: [{
       model: TripStop,
       include: [City, { model: Activity, through: { attributes: ['scheduled_date', 'scheduled_time', 'custom_cost'] } }]
@@ -36,21 +36,21 @@ exports.getTripById = async (req, res) => {
 };
 
 exports.updateTrip = async (req, res) => {
-  const trip = await Trip.findOne({ where: { id: req.params.id, user_id: req.session.userId } });
+  const trip = await Trip.findOne({ where: { id: req.params.id, user_id: req.userId } }); // <-- Changed here
   if (!trip) return res.status(404).json({ error: 'Trip not found' });
   await trip.update(req.body);
   res.json(trip);
 };
 
 exports.deleteTrip = async (req, res) => {
-  const trip = await Trip.findOne({ where: { id: req.params.id, user_id: req.session.userId } });
+  const trip = await Trip.findOne({ where: { id: req.params.id, user_id: req.userId } }); // <-- Changed here
   if (!trip) return res.status(404).json({ error: 'Trip not found' });
   await trip.destroy();
   res.json({ message: 'Trip deleted' });
 };
 
 exports.toggleShare = async (req, res) => {
-  const trip = await Trip.findOne({ where: { id: req.params.id, user_id: req.session.userId } });
+  const trip = await Trip.findOne({ where: { id: req.params.id, user_id: req.userId } }); // <-- Changed here
   if (!trip) return res.status(404).json({ error: 'Trip not found' });
 
   if (!trip.is_public) {
