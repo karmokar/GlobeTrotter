@@ -1,13 +1,16 @@
 export interface User {
-  id: number;
-  name: string;
-  email: string;
+  id: number
+  name: string
+  email: string
+  phone: string
+  city: string
+  country: string
 }
 
 export interface AuthResponse {
-  success: boolean;
+  success: boolean
   data: {
-    token: string;
-    user: User;
-  };
+    token: string
+    user: User
+  }
 }
